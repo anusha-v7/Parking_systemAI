@@ -1,0 +1,174 @@
+/* ==========================================================================
+   ParkEase — Responsive Stylesheet
+   Breakpoints: Tablet (<= 1024px), Mobile (<= 768px), Small Mobile (<= 480px)
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .hero-search-form {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .hero-search-form .search-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-search-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .filter-grid,
+  .filter-grid-6 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dashboard-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-split,
+  .bookings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .preview-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-left {
+    border-right: none;
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .details-hero-grid,
+  .slot-map-section,
+  .booking-layout,
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-slot-panel {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-links,
+  .nav-actions .nav-auth-links,
+  .nav-actions .nav-cta-desktop {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 56px 0;
+  }
+
+  .hero {
+    padding: 52px 0 72px;
+    min-height: auto;
+  }
+
+  .hero-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-section {
+    margin-top: -24px;
+  }
+
+  .stats-grid,
+  .cards-grid,
+  .cards-grid-2,
+  .steps-grid,
+  .benefits-grid,
+  .filter-grid,
+  .filter-grid-6,
+  .dashboard-kpi-grid,
+  .booking-record-meta,
+  .form-grid-2,
+  .confirm-receipt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-slot-grid,
+  .bay-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .details-main-img {
+    height: 260px;
+  }
+
+  .leaflet-map-container {
+    height: 380px;
+  }
+
+  .auth-form-panel {
+    padding: 26px 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .mini-slot-grid,
+  .bay-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .parking-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .details-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

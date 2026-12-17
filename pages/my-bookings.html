@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — ParkEase</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <meta name="description" content="View your parking reservation history, booking references, payment status, and cancel eligible bookings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">P</span>
+        <span>Park<em>Ease</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="find-parking.html" class="nav-link">Find Parking</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="my-bookings.html" class="nav-link active">My Bookings</a>
+        <a href="booking.html" class="nav-link">Book Slot</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-links" data-auth-nav>
+          <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="register.html" class="btn btn-outline btn-sm">Register</a>
+        </div>
+        <a href="booking.html" class="btn btn-primary btn-sm nav-cta-desktop">New Booking</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="find-parking.html" class="nav-link">Find Parking</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="my-bookings.html" class="nav-link active">My Bookings</a>
+    <a href="booking.html" class="nav-link">Book Slot</a>
+    <div class="mobile-drawer-divider"></div>
+    <div data-auth-nav style="display:flex;gap:10px;flex-wrap:wrap;"></div>
+  </div>
+
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a>
+        <span>/</span>
+        <span>My Bookings</span>
+      </div>
+      <h1>My Parking Reservations</h1>
+      <p>Track booking reference IDs, assigned slots, demonstration payment status, and cancel active bookings at any time.</p>
+    </div>
+  </section>
+
+  <main class="section-sm">
+    <div class="container">
+      <section class="bookings-toolbar" aria-label="Filter bookings">
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div class="booking-tabs" role="group" aria-label="Booking status filter">
+            <button type="button" class="preview-tab active" data-booking-filter="all">All Bookings</button>
+            <button type="button" class="preview-tab" data-booking-filter="active">Active</button>
+            <button type="button" class="preview-tab" data-booking-filter="cancelled">Cancelled</button>
+          </div>
+          <div id="bookings-summary-counts" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="bookings-search" class="input-control" style="width:250px;height:40px;" placeholder="Search ref ID, plate, slot..." />
+          <a href="booking.html" class="btn btn-primary btn-sm">+ Reserve Slot</a>
+        </div>
+      </section>
+
+      <div id="my-bookings-grid" class="bookings-grid"></div>
+
+      <div id="bookings-empty-state" class="empty-state" style="display:none;">
+        <h3>No Bookings Found</h3>
+        <p id="bookings-empty-message">You have not made any parking reservations in this browser yet.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="find-parking.html" class="btn btn-primary">Find Parking</a>
+          <a href="booking.html" class="btn btn-outline">Reserve a Slot</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 ParkEase Public Parking Management System (Demonstration Data)</span>
+        <div style="display:flex;gap:18px;">
+          <a href="../index.html">Home</a>
+          <a href="dashboard.html">Live Dashboard</a>
+          <a href="find-parking.html">Find Parking</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../services/supabase.js"></script>
+  <script src="../services/api.js"></script>
+  <script src="../services/parkingService.js"></script>
+  <script src="../services/bookingService.js"></script>
+  <script src="../services/authService.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/my-bookings.js"></script>
+</body>
+</html>

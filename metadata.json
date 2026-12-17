@@ -1,0 +1,5 @@
+{
+  "name": "ParkEase",
+  "description": "Smart Public Parking Management System for discovering public parking facilities, inspecting bay-level slot availability, viewing interactive maps, and reserving spaces.",
+  "requestFramePermissions": []
+}

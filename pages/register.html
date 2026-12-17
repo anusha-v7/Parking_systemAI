@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — ParkEase</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <meta name="description" content="Register a demonstration driver profile on ParkEase." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand-logo">
+        <span class="brand-mark">P</span>
+        <span>Park<em>Ease</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="find-parking.html" class="nav-link">Find Parking</a>
+        <a href="dashboard.html" class="nav-link">Dashboard</a>
+        <a href="my-bookings.html" class="nav-link">My Bookings</a>
+        <a href="booking.html" class="nav-link">Reserve Slot</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="nav-auth-links" data-auth-nav>
+          <a href="login.html" class="btn btn-ghost btn-sm">Login</a>
+          <a href="register.html" class="btn btn-outline btn-sm">Register</a>
+        </div>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="../index.html" class="nav-link">Home</a>
+    <a href="find-parking.html" class="nav-link">Find Parking</a>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="my-bookings.html" class="nav-link">My Bookings</a>
+    <a href="login.html" class="nav-link">Login</a>
+  </div>
+
+  <main class="auth-section">
+    <div class="container">
+      <div class="auth-wrapper">
+        <aside class="auth-aside">
+          <div>
+            <span class="demo-pill" style="background:rgba(59,130,246,0.2);border-color:rgba(96,165,250,0.4);color:#bfdbfe;">Driver Onboarding</span>
+            <h2>Register Your Vehicle in Seconds</h2>
+            <p>Create a demonstration driver profile to streamline slot reservations and keep your registration plate handy.</p>
+
+            <div class="auth-feature-list">
+              <div class="auth-feature-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Client-side field &amp; password validation</span>
+              </div>
+              <div class="auth-feature-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Saves vehicle plate locally for quick bookings</span>
+              </div>
+              <div class="auth-feature-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Structured for future FastAPI user endpoints</span>
+              </div>
+            </div>
+          </div>
+
+          <p style="font-size:0.82rem;color:var(--slate-400);margin-top:28px;">
+            Demonstration notice: No real database accounts are created yet. Data remains strictly in your browser.
+          </p>
+        </aside>
+
+        <section class="auth-form-panel">
+          <h1 style="font-family:var(--font-display);font-size:1.65rem;margin-bottom:6px;">Create Driver Profile</h1>
+          <p style="color:var(--slate-600);font-size:0.92rem;margin-bottom:18px;">Fill in your details below to register a demonstration profile.</p>
+
+          <div class="demo-notice-box">
+            <span><strong>Demonstration Registration Only:</strong> Do not enter sensitive real passwords. No backend account is created.</span>
+          </div>
+
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label for="reg-fullname">Full Name</label>
+              <input type="text" id="reg-fullname" class="input-control" placeholder="e.g. Alex Morgan" required />
+              <span id="err-reg-fullname" class="form-error"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" class="input-control" placeholder="alex@example.com" required />
+                <span id="err-reg-email" class="form-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-phone">Phone Number</label>
+                <input type="tel" id="reg-phone" class="input-control" placeholder="+1 555 0192" required />
+                <span id="err-reg-phone" class="form-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-vehicle">Vehicle Registration Number</label>
+              <input type="text" id="reg-vehicle" class="input-control" placeholder="e.g. IL-7429-PK" required />
+              <span id="err-reg-vehicle" class="form-error"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="reg-password">Password (min 8 chars)</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-password" class="input-control" placeholder="Create password" required />
+                  <button type="button" class="password-toggle" data-toggle-password="reg-password" aria-label="Show password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span id="err-reg-password" class="form-error"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-confirm-password">Confirm Password</label>
+                <div class="password-wrap">
+                  <input type="password" id="reg-confirm-password" class="input-control" placeholder="Repeat password" required />
+                  <button type="button" class="password-toggle" data-toggle-password="reg-confirm-password" aria-label="Show confirm password">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <span id="err-reg-confirm-password" class="form-error"></span>
+              </div>
+            </div>
+
+            <button type="submit" id="register-submit-btn" class="btn btn-primary btn-lg btn-block" style="margin-top:8px;">
+              Register Demo Profile
+            </button>
+          </form>
+
+          <p style="margin-top:20px;font-size:0.9rem;color:var(--slate-600);text-align:center;">
+            Already have a demo profile?
+            <a href="login.html" style="color:var(--blue-600);font-weight:600;">Sign in here</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/data.js"></script>
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="../services/supabase.js"></script>
+  <script src="../services/api.js"></script>
+  <script src="../services/parkingService.js"></script>
+  <script src="../services/bookingService.js"></script>
+  <script src="../services/authService.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
